@@ -1,0 +1,179 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #111111;
+  color: #f5f3ed;
+  overflow-x: hidden;
+}
+
+html.light body {
+  background: #f5f3ed;
+  color: #1a1a1a;
+}
+
+/* Portfolio grid background */
+.portfolio-grid {
+  background-color: #111111;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+html.light .portfolio-grid {
+  background-color: #f5f3ed;
+  background-image: linear-gradient(to right, rgba(26, 26, 26, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(26, 26, 26, 0.5);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: rgba(245, 243, 237, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6b7c3e;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #e8943a;
+}
+
+/* Portfolio utilities */
+@layer components {
+  .section-block {
+    @apply border-b border-portfolio-border dark:border-portfolio-border-dark py-12 lg:py-16;
+  }
+
+  .section-header {
+    @apply mb-8 pb-5 border-b border-portfolio-border dark:border-portfolio-border-dark;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.1];
+    @apply text-portfolio-accent dark:text-portfolio-accent-dark;
+    @apply pl-5 border-l-[5px] border-portfolio-accent dark:border-portfolio-accent-dark;
+  }
+
+  .subsection-heading {
+    @apply text-xl md:text-2xl font-bold tracking-tight leading-snug mb-4;
+    @apply text-portfolio-ink dark:text-portfolio-cream;
+    @apply pb-3 border-b-2 border-portfolio-accent/50 dark:border-portfolio-accent-dark/50;
+  }
+
+  .section-link {
+    @apply text-sm font-medium underline underline-offset-4 text-portfolio-muted-light dark:text-portfolio-muted hover:text-portfolio-accent dark:hover:text-portfolio-accent-dark transition-colors;
+  }
+
+  .mono-label {
+    @apply font-mono text-xs uppercase tracking-wider text-portfolio-muted;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium uppercase tracking-wide text-portfolio-muted hover:text-portfolio-ink dark:hover:text-portfolio-cream transition-colors relative;
+  }
+
+  .nav-link-active {
+    @apply text-portfolio-ink dark:text-portfolio-cream;
+  }
+
+  .nav-link-active::after {
+    content: '';
+    @apply absolute left-0 right-0 -bottom-1 h-0.5 bg-portfolio-accent dark:bg-portfolio-accent-dark;
+  }
+
+  .rail-link {
+    @apply block text-sm text-portfolio-muted hover:text-portfolio-ink dark:hover:text-portfolio-cream transition-colors py-1 pl-4 border-l border-transparent;
+  }
+
+  .rail-link-active {
+    @apply text-portfolio-ink dark:text-portfolio-cream border-l-portfolio-accent dark:border-l-portfolio-accent-dark font-medium;
+  }
+
+  .timeline-date {
+    @apply font-mono text-xs uppercase tracking-wider text-portfolio-muted whitespace-nowrap pt-1;
+  }
+
+  .timeline-title {
+    @apply text-lg font-semibold text-portfolio-ink dark:text-portfolio-cream;
+  }
+
+  .timeline-category {
+    @apply font-mono text-xs uppercase tracking-wider text-portfolio-muted mt-1;
+  }
+
+  .timeline-entry {
+    @apply grid grid-cols-1 md:grid-cols-[140px_1fr] gap-4 md:gap-8 py-8 border-b border-portfolio-border dark:border-portfolio-border-dark last:border-b-0;
+  }
+
+  .skill-pill {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-mono rounded border;
+  }
+
+  .btn-minimal {
+    @apply inline-flex items-center px-4 py-2 text-sm font-medium border border-portfolio-border dark:border-portfolio-border-dark rounded-full hover:border-portfolio-accent dark:hover:border-portfolio-accent-dark transition-colors;
+  }
+
+  .contact-field {
+    @apply w-full px-4 py-3 bg-transparent border border-portfolio-border dark:border-portfolio-border-dark rounded text-sm text-portfolio-ink dark:text-portfolio-cream placeholder:text-portfolio-muted focus:outline-none focus:border-portfolio-accent dark:focus:border-portfolio-accent-dark transition-colors;
+  }
+
+  .contact-label {
+    @apply block mono-label mb-2;
+  }
+
+  .contact-card {
+    @apply p-5 border border-portfolio-border dark:border-portfolio-border-dark transition-colors hover:border-portfolio-accent/60 dark:hover:border-portfolio-accent-dark/60;
+  }
+
+  .contact-card-title {
+    @apply text-sm font-semibold text-portfolio-ink dark:text-portfolio-cream mb-1;
+  }
+
+  .contact-card-value {
+    @apply text-sm text-portfolio-accent dark:text-portfolio-accent-dark mb-0.5;
+  }
+
+  .contact-card-meta {
+    @apply text-xs text-portfolio-muted font-mono;
+  }
+
+  .btn-submit {
+    @apply w-full py-3 text-sm font-semibold uppercase tracking-wider text-portfolio-cream dark:text-portfolio-ink bg-portfolio-accent dark:bg-portfolio-accent-dark border border-portfolio-accent dark:border-portfolio-accent-dark hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .social-link {
+    @apply block px-4 py-3 text-sm font-medium text-center border border-portfolio-border dark:border-portfolio-border-dark text-portfolio-ink dark:text-portfolio-cream hover:border-portfolio-accent dark:hover:border-portfolio-accent-dark hover:text-portfolio-accent dark:hover:text-portfolio-accent-dark transition-colors;
+  }
+
+  .writing-row {
+    @apply flex items-baseline justify-between gap-6 py-4 border-b border-portfolio-border dark:border-portfolio-border-dark last:border-b-0;
+  }
+
+  .writing-link {
+    @apply text-sm text-portfolio-muted-light underline underline-offset-4 decoration-portfolio-muted-light/70 hover:text-portfolio-accent hover:decoration-portfolio-accent dark:text-portfolio-muted-light dark:decoration-portfolio-muted-light/60 dark:hover:text-portfolio-accent-dark dark:hover:decoration-portfolio-accent-dark transition-colors leading-relaxed;
+  }
+
+  .writing-date {
+    @apply font-mono text-xs uppercase tracking-wider text-portfolio-muted whitespace-nowrap shrink-0 pt-0.5;
+  }
+}

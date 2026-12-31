@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages SPA fallback: rewrite deep links to index.html with path preserved
+      ;(function () {
+        var path = location.pathname
+        var search = location.search || ''
+        var hash = location.hash || ''
+        // Keep asset / file requests alone
+        if (/\.[a-zA-Z0-9]+$/.test(path)) return
+        sessionStorage.setItem('ghpages-spa-redirect', path + search + hash)
+        location.replace('/')
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>
